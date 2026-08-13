@@ -20,6 +20,24 @@ SAP (solo lectura)  ──sync──>  data/ventas.db  ──>  API  ──>  na
   ORIN/RIN1
 ```
 
+## Alcance: esto corre en la red local, no en la nube
+
+**No se puede desplegar en Vercel, Netlify ni ningún hosting serverless.** No es una
+limitación del código: SAP vive en `192.168.2.253`, una IP privada de la red de la
+oficina. Ningún servidor en la nube puede alcanzarla. A eso se suma que el caché es un
+archivo SQLite en disco, y el filesystem de esas plataformas es de solo lectura y
+efímero.
+
+Si en algún momento hace falta acceso desde afuera, las opciones son:
+
+- **Un túnel** (Cloudflare Tunnel) hacia esta misma máquina — no requiere cambios de
+  código, pero la máquina tiene que estar encendida.
+- **Postgres alojado**: un job local lee SAP y *empuja* los agregados a la nube; el
+  sitio hospedado solo lee de ahí. SAP nunca queda expuesto porque la conexión sale
+  desde adentro. Son ~17,000 filas, así que cabe de sobra en cualquier plan gratuito.
+
+Lo que no hay que hacer es abrir el puerto 1433 de SAP a internet.
+
 ## Instalación
 
 ```sh

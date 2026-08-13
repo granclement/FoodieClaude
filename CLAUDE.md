@@ -16,6 +16,12 @@ Cualquier estructura nueva va en el SQLite local.
 **Toda consulta pesada a SAP va con `READ UNCOMMITTED`.** Es un ERP en producción con
 usuarios trabajando.
 
+**Esto no va a hosting serverless.** Ya se intentó desplegar en Vercel y falló, y no
+por configuración: SAP está en una IP privada (`192.168.2.253`) que ninguna máquina en
+la nube alcanza, y el caché es un archivo SQLite sobre un filesystem que allá es de
+solo lectura. Si te piden acceso remoto, ver la sección "Alcance" del README — la salida
+es un túnel o empujar los agregados a un Postgres alojado, no mover la app.
+
 ## Datos del entorno
 
 - SAP: `192.168.2.253:1433`, base `FoodieMarket`, SQL Server 2016 Standard
