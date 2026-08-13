@@ -1,0 +1,20 @@
+{
+  "name": "foodieclaude",
+  "version": "1.0.0",
+  "description": "Consulta de ventas de Foodie Market sobre datos de SAP Business One",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "sync": "node src/etl/sync.js",
+    "sync:full": "node src/etl/sync.js --full"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mssql": "^11.0.1"
+  }
+}

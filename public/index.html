@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foodie Market — Consulta de ventas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="marca">
+    <span class="punto"></span>
+    <h1>Consulta de ventas</h1>
+    <span class="fuente">Foodie Market · SAP Business One</span>
+  </div>
+  <div class="barra-acciones">
+    <span id="estado-cache" class="estado"></span>
+    <button id="btn-sincronizar" class="btn btn-secundario" title="Trae de SAP los días nuevos o corregidos">Sincronizar</button>
+  </div>
+</header>
+
+<section class="filtros">
+  <div class="campo">
+    <label>Período</label>
+    <div class="chips" id="atajos">
+      <button class="chip" data-atajo="hoy">Hoy</button>
+      <button class="chip" data-atajo="ayer">Ayer</button>
+      <button class="chip" data-atajo="7d">Últimos 7 días</button>
+      <button class="chip" data-atajo="30d">Últimos 30 días</button>
+      <button class="chip" data-atajo="mes">Este mes</button>
+      <button class="chip" data-atajo="mes-ant">Mes anterior</button>
+      <button class="chip" data-atajo="anio">Este año</button>
+      <button class="chip" data-atajo="todo">Todo</button>
+    </div>
+  </div>
+
+  <div class="campo campo-fechas">
+    <label for="desde">Desde</label>
+    <input type="date" id="desde">
+    <label for="hasta">Hasta</label>
+    <input type="date" id="hasta">
+  </div>
+
+  <div class="campo">
+    <label>Agrupar por</label>
+    <div class="segmentado" id="granularidad">
+      <button data-gran="dia">Diario</button>
+      <button data-gran="mes" class="activo">Mensual</button>
+      <button data-gran="anio">Anual</button>
+    </div>
+  </div>
+
+  <div class="campo campo-grupos">
+    <label>Grupos de artículos</label>
+    <div class="selector-grupos">
+      <button id="btn-grupos" class="btn btn-selector" aria-expanded="false">
+        <span id="etiqueta-grupos">Todos los grupos</span>
+        <span class="flecha">▾</span>
+      </button>
+      <div id="panel-grupos" class="panel-grupos" hidden>
+        <div class="panel-acciones">
+          <button data-sel="todos">Seleccionar todos</button>
+          <button data-sel="ninguno">Limpiar</button>
+        </div>
+        <div id="lista-grupos" class="lista-grupos"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="campo campo-boton">
+    <button id="btn-consultar" class="btn btn-primario">Consultar</button>
+    <button id="btn-csv" class="btn btn-secundario">CSV</button>
+  </div>
+</section>
+
+<main id="contenido">
+  <div id="aviso" class="aviso" hidden></div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="tarjeta">
+    <div class="tarjeta-cabecera">
+      <h2>Tendencia</h2>
+      <span id="titulo-grafico" class="sutil"></span>
+    </div>
+    <div id="grafico" class="grafico"></div>
+  </section>
+
+  <div class="columnas">
+    <section class="tarjeta">
+      <div class="tarjeta-cabecera">
+        <h2>Por grupo de artículos</h2>
+        <span class="sutil">venta neta del período</span>
+      </div>
+      <div class="tabla-scroll">
+        <table id="tabla-grupos">
+          <thead>
+            <tr><th>Grupo</th><th class="num">Venta neta</th><th class="num">%</th><th class="num">Docs.</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <div class="tarjeta-cabecera">
+        <h2>Detalle por período</h2>
+        <span class="sutil" id="titulo-detalle"></span>
+      </div>
+      <div class="tabla-scroll">
+        <table id="tabla-serie">
+          <thead>
+            <tr><th>Período</th><th class="num">Venta neta</th><th class="num">Facturado</th><th class="num">N. crédito</th><th class="num">Docs.</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="pie">
+  Venta neta = facturas (<code>OINV</code>) − notas de crédito (<code>ORIN</code>), excluyendo documentos cancelados.
+  Montos antes de impuestos.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
