@@ -3,5 +3,8 @@ data/
 *.log
 .env
 .env.local
+
+# Contiene la contraseña de SAP para el equipo de sistemas
+INSTALACION.txt
 .DS_Store
 Thumbs.db
